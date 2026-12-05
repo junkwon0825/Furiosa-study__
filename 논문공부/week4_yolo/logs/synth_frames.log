@@ -1,0 +1,9 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+generated_frames=24
+flame_frames=12
+no_flame_frames=12
+labels=data_synth\labels.json
+EXIT_CODE=0

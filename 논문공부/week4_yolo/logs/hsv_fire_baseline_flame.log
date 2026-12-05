@@ -1,0 +1,11 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+input=data_synth\flame
+frames=12
+candidate_count=11
+csv=logs\flame_detections.csv
+annotations_saved=6
+Not evaluated (no labeled real dataset)
+EXIT_CODE=0

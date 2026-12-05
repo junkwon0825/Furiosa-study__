@@ -1,0 +1,11 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+SKIP ~\Documents\My Music: [WinError 5] 액세스가 거부되었습니다: '%USERPROFILE%\\Documents\\My Music'
+SKIP ~\Documents\My Pictures: [WinError 5] 액세스가 거부되었습니다: '%USERPROFILE%\\Documents\\My Pictures'
+SKIP ~\Documents\My Videos: [WinError 5] 액세스가 거부되었습니다: '%USERPROFILE%\\Documents\\My Videos'
+matches=0
+output=<WEEK_DIR>\logs\local_captures.txt
+Media contents were not opened or copied.
+EXIT_CODE=0
