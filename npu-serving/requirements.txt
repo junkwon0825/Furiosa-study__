@@ -1,0 +1,11 @@
+# 이 PC(Windows, Python 3.12, RTX 3060 CUDA 12.4)에서 code/local 을 실행하기 위한 최소 의존성
+# NPU 스크립트(code/npu)는 서버 SDK(furiosa-llm 등)가 있는 환경에서만 의미가 있으며 여기에 포함하지 않음
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+numpy==2.5.5
+fastapi==0.165.2
+uvicorn==0.55.0
+httpx==0.29.0
+onnx==1.23.2
+pytest==9.2.0
