@@ -1,0 +1,14 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+구조 smoke test: 발표의 80 epoch 실험 재현이 아닙니다.
+합성 사각형/원으로 loss와 역전파만 확인하며 mAP/정확도는 계산하지 않습니다.
+device=cuda, num_classes=6, steps=3
+trainable_parameters=294692
+step=1/3, total_loss=4.113052, loss_classifier=1.464391, loss_box_reg=0.087907, loss_mask=1.896871, loss_objectness=0.660359, loss_rpn_box_reg=0.003525
+step=2/3, total_loss=9.700502, loss_classifier=1.427383, loss_box_reg=0.084970, loss_mask=7.510396, loss_objectness=0.666689, loss_rpn_box_reg=0.011065
+step=3/3, total_loss=3.931644, loss_classifier=1.382650, loss_box_reg=0.139613, loss_mask=1.744799, loss_objectness=0.659609, loss_rpn_box_reg=0.004973
+loss_sequence=[4.113052, 9.700502, 3.931644]
+SMOKE_TEST=PASS
+EXIT_CODE=0

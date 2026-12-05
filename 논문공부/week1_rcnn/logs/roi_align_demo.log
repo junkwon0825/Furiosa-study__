@@ -1,0 +1,13 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+슬라이드 쌍선형 보간 결과=4.0
+RoI 시작 좌표 (2.4, 3.7) 반올림=(2, 4)
+폭 10px / 7 bins=1.428571px (정수화하면 1px/2px bin 혼재)
+소수 RoI 이동량=0.200px
+RoI Pooling 평균 절대 출력 변화량=1.000000
+RoI Align 평균 절대 출력 변화량=0.600001
+RoI Pooling 출력 동일=False
+RoI Align 출력 동일=False
+EXIT_CODE=0

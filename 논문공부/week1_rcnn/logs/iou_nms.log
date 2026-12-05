@@ -1,0 +1,11 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+boxes=24, iou_threshold=0.50
+IoU 최대 절대 오차=0.0000000000
+manual NMS keep=[4, 10, 16, 23, 3, 12, 2, 13, 6, 1, 18, 8, 21, 0, 7, 22, 15, 11, 9, 5]
+torchvision NMS keep=[4, 10, 16, 23, 3, 12, 2, 13, 6, 1, 18, 8, 21, 0, 7, 22, 15, 11, 9, 5]
+NMS 인덱스 일치=True
+SELFTEST=PASS
+EXIT_CODE=0
