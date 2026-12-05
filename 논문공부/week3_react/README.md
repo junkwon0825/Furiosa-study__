@@ -1,6 +1,6 @@
 # 3주차 — CoT / ReAct / Reflexion
 
-> **학습용 재현 코드입니다.** 기본 백엔드는 외부 API 없이 도는 **결정적 mock 정책 + 작은 로컬 지식 사전**입니다. 이것은 **루프 구조(Thought→Action→Observation, Trial→Reflection→Memory)를 보이는 스크립트형 mock이며, LLM의 추론 성능을 측정한 것이 아닙니다.**
+> **학습 코드입니다.** 기본 백엔드는 외부 API 없이 도는 **결정적 mock 정책 + 작은 로컬 지식 사전**입니다. 이것은 **루프 구조(Thought→Action→Observation, Trial→Reflection→Memory)를 보이는 스크립트형 mock이며, LLM의 추론 성능을 측정한 것이 아닙니다.**
 > 출처 태그: `[출처: 슬라이드 …p.N]`의 p.N은 슬라이드에 인쇄된 쪽번호(부록은 A, B1… 표기), `[AI 보강 — 원문 확인]`은 슬라이드에 없는 내용입니다.
 
 ## 1. 논문 정보
@@ -83,6 +83,6 @@ python react_lab.py --question riemann --method all --backend ollama > ..\logs\r
 
 ## 8. 출처
 
-- 발표 슬라이드: 팀피지컬_권준_React_261125.pptx (본인 최종 발표자료; 원본·슬라이드 이미지는 저장소에 올리지 않음. 첫 페이지에 발표자 목록 포함)
+- 발표 슬라이드: 팀피지컬_권준_React_261125.pptx (본인 최종 발표자료, `slides/`에 pptx로 포함)
 - arXiv: 2201.11903, 2210.03629, 2303.11366 (링크 접속 확인, HTTP 200)
 - 실행 결과: `logs\` 아래 로그·트레이스 파일
