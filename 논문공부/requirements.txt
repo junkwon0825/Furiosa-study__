@@ -1,0 +1,10 @@
+# 학습용 재현 코드의 최소 의존성 (Windows / Python 3.12 / RTX 3060 CUDA 12.4 빌드로 실행 검증)
+# 설치: pip install -r requirements.txt   (CPU만 쓰려면 torch/torchvision 줄의 +cu124 와 --extra-index-url 제거)
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+numpy==2.5.4
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+pytest==9.2.0
+ultralytics==8.4.227

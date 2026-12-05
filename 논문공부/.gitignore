@@ -1,0 +1,13 @@
+# 데이터·가중치·캐시는 저장소에 올리지 않음
+data/
+**/data/
+**/data_synth/
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.safetensors
+cache/
+__pycache__/
+.pytest_cache/
+*.pyc
