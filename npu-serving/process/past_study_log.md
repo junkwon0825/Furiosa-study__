@@ -2,7 +2,7 @@
 
 > 이 문서는 **과거 학습 기록**만 담습니다. 아래 모든 내용은 내가 만든 발표자료·내 Notion 메모·내 기존 공개 저장소에 적힌 것이며, 이번(2026-12-06) 재현 실행의 결과는 섞지 않았습니다(재현은 [reproduction_log.md](reproduction_log.md)).
 > 증빙 등급: `과거 학습 기록 [출처: …]`. 슬라이드 쪽번호(p.N)는 슬라이드에 인쇄된 번호입니다. 자료에 날짜가 없는 항목은 시점을 적지 않았습니다.
-> 출처 약칭: **슬라이드 A** = `권준_Furiosa_NPU_발표자료.pptx`, **슬라이드 B** = `피지컬팀_권준_그많은 NPU는 누가 다 먹었나.pptx`, **Notion NPU** = 내 Notion `NPU` 페이지, **Notion 행사** = 내 Notion `파이토치 행사 정리` 페이지(내 메모 부분), **기존 repo** = 내 공개 저장소 `edge-npu-autonomous-driving` README. **내 학습 기록** = 내 개인 지식 노트(`jun-ai-knowledge`)의 Furiosa NPU 정리와 내 기존 `docs/troubleshooting.md`.
+> 출처 약칭: **슬라이드 A** = `권준_Furiosa_NPU_발표자료.pptx`(저장소에는 텍스트 요약본 `slides/Furiosa_NPU_발표자료_요약.md`), **슬라이드 B** = `피지컬팀_권준_그많은 NPU는 누가 다 먹었나.pptx`(저장소 미포함, Drive 본문 텍스트 읽기로 근거 확인), **슬라이드 C** = `RNGD_권준.pptx`(텍스트 요약본 `slides/RNGD_권준_발표자료_요약.md`, 사용자가 직접 만든 것으로 확인됨), **Notion NPU** = 내 Notion `NPU` 페이지, **Notion 행사** = 내 Notion `파이토치 행사 정리` 페이지(내 메모 부분), **기존 repo** = 내 공개 저장소 `edge-npu-autonomous-driving` README. **내 학습 기록** = 내 개인 지식 노트(`jun-ai-knowledge`)의 Furiosa NPU 정리와 내 기존 `docs/troubleshooting.md`.
 
 ## 1. 출발점: NPU를 받았을 때
 
@@ -52,7 +52,17 @@
 - 추론 시스템은 tok/s 하나가 아니라 latency, throughput, cost, memory, concurrency를 함께 봐야 하고, 코딩 에이전트 workload에서는 TTFT, ITL, queue time, KV cache 사용량 같은 지표가 중요하다는 점을 메모했습니다. 과거 학습 기록 [출처: Notion 행사]
 - "모델 forward 벤치마크와 실제 end-to-end 서빙 지연은 다르다"는 점을 내 NPU/CARLA 프로젝트의 측정 원칙으로 연결했습니다. 과거 학습 기록 [출처: Notion 행사]
 
-## 7. 이 문서에서 쓰지 않은 자료
+## 7. 공식 지원 목록 밖 모델을 RNGD 1장에서 서빙해 본 기록 (슬라이드 C)
 
-- `RNGD_권준.pptx`: 발표 노트의 화자가 다른 사람으로 적혀 있어 내가 직접 한 일인지 확인되지 않아 **과거 학습 기록으로 인용하지 않았습니다**(작성자 확인 필요).
+- 문제 설정: "비공식 지원 모델"을 개발 문서의 supported models 표에 없거나, 있어도 RNGD 1장 구성이 없는 모델로 정의했습니다. 표의 11개 모델은 대부분 8B급 이하이고 30B 내외 모델은 없으며, FP8 30B급은 가중치가 약 30GB라 RNGD 1장(48GB)에 들어가는데도 공식 1장 지원이 없다고 정리했습니다. 과거 학습 기록 [출처: 슬라이드 C p.1–p.2]
+- 두 방식을 비교했습니다. 방법 1 `fxb build` + `furiosa-llm serve --fxb`(컴파일러 furiosa-tcc, 모델 목록은 SDK에 컴파일된 파일로 있어 사용자가 추가 불가), 방법 2 `furiosa-opt`(Rust 기반 `cargo-furiosa-opt`) + vLLM + RNGD용 plugin(모델 목록 `registry.rs`가 오픈소스 저장소에 있어 직접 추가 가능). 과거 학습 기록 [출처: 슬라이드 C p.4]
+- 결과(발표 시점): 방법 1로 슬라이드 표기 모델 `Qwen3.8-27B-FP8`을 RNGD 1장에서 서빙했고, 방법 2로 `Muse-Glimmer-30B-FP8-block`은 compile 진행 중이라고 적었습니다. 과거 학습 기록 [출처: 슬라이드 C p.3]
+- 방법 1에서 겪은 일: 기존 kernel 생성 코드가 카드 4장 기준이라 build option(1장)과 맞지 않아 첫 kernel부터 compile이 실패했고(`NUM_CHIP = 4` 고정 → 1로 수정), 수정 후에도 절반 가까운 kernel이 실패해 코드를 더 고쳤습니다. 큰 이미지 bucket은 compile이 24시간 넘게 걸려 해당 bucket을 제외했고, `furiosa-llm` 2026.4.0 서버는 GDN 층 bucket 목록이 빈 채로 넘어가 종료되어 서버를 2026.5.0b4로 올렸으며, 오류 없이 엉뚱한 답이 나오는 문제는 GDN 상태값의 BF16↔FP32 차이였고 FP32로 다시 build해 해결했다고 적었습니다. 과거 학습 기록 [출처: 슬라이드 C p.5–p.6]
+- 방법 2에서 겪은 일: 선택한 모델 구현을 새로 작성해야 했고(여러 package에 걸친 코드), 기본값으로 compile하면 NPU memory 부족으로 실패해 모델 크기에 맞는 compile 설정값을 직접 추가했으며(오류가 어느 행렬인지 알려 주지 않아 찾는 데 시간 소요), 모델 전체 compile은 다른 memory 할당 실패로 아직 막혀 원인을 조사 중이라고 정리했습니다. 과거 학습 기록 [출처: 슬라이드 C p.7–p.8]
+- 실습 팁: 몇 시간씩 걸리는 compile은 tmux 안에서 돌려 SSH가 끊겨도 이어서 작업했고, OpenAI 호환 API 서버라면 오픈소스 agent 앱(deepseek-harness)을 고치지 않고 붙일 수 있다고 정리했습니다. 과거 학습 기록 [출처: 슬라이드 C p.9]
+- 이번 재현과의 관계: 이번(2026-12-06) 재현은 이 항목을 **재현하지 않았습니다**(큰 모델 compile은 시간·자원 범위 밖). 공식 목록 밖의 소형 모델 dry-run 실패 2건만 관찰했습니다 → [reproduction_log.md](reproduction_log.md).
+
+## 8. 이 문서에서 쓰지 않은 자료
+
 - 행사 발표자 발언 기록(`세션내용`), Furiosa 내부 문서, 팀 회의록은 사용하지 않았습니다.
+- 슬라이드 C의 발표 노트는 이 문서에 인용하지 않았고 본문 텍스트만 사용했습니다.
