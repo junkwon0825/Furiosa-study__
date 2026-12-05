@@ -1,0 +1,6 @@
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+{"failures": 0, "p50_ms": 45.27669999515638, "p95_ms": 49.26403491990641, "p99_ms": 65.42342693777758, "requests": 32, "requests_per_second": 89.85626649600793, "successes": 32, "ttft_p50_ms": NaN}
+Wrote staging\experiments\local_loadtest_wait20_c4.csv and staging\experiments\local_loadtest_wait20_c4.md
+SERVER_STATS={"notice":"This is a local PC (CPU/GPU) demonstration, not NPU performance.","batches":40,"items":64,"average_batch_size":1.6,"max_observed_batch_size":4,"queue_size":0}
+EXIT_CODE=0

@@ -1,0 +1,7 @@
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+RETRY_AFTER_JSON_ARGUMENT_QUOTING_ERROR
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+{"failures": 0, "p50_ms": 15.565600071568042, "p95_ms": 16.771885025082156, "p99_ms": 45.85713402368134, "requests": 32, "requests_per_second": 59.05987749326545, "successes": 32, "ttft_p50_ms": NaN}
+Wrote staging\experiments\local_loadtest_wait1_c1.csv and staging\experiments\local_loadtest_wait1_c1.md
+SERVER_STATS={"notice":"This is a local PC (CPU/GPU) demonstration, not NPU performance.","batches":32,"items":32,"average_batch_size":1.0,"max_observed_batch_size":1,"queue_size":0}
+EXIT_CODE=0

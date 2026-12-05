@@ -1,0 +1,10 @@
+This is a local PC (CPU/GPU) environment, not NPU performance.
+torch=2.6.0+cu124
+torchvision=0.21.0+cu124
+fastapi=0.165.2
+uvicorn=0.55.0
+httpx=0.29.0
+onnx=1.23.2
+cuda_available=True
+cuda_device=NVIDIA GeForce RTX 3060
+EXIT_CODE=0

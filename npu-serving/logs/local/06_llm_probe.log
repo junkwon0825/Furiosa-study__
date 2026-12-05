@@ -1,0 +1,8 @@
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+{'notice': 'This is a local PC (CPU/GPU) measurement, not NPU performance.', 'measured_at': '2026-12-06T01:46:15+09:00', 'device': 'local Ollama backend (device not asserted)', 'sdk_version': 'Ollama 0.40.18', 'model': 'qwen2.5:7b', 'input': 'iteration=1;prompt_chars=21;stream=true', 'ttft_ms': 4344.966600066982, 'total_ms': 4829.856400028802, 'eval_count': 26, 'prompt_eval_count': 43}
+{'notice': 'This is a local PC (CPU/GPU) measurement, not NPU performance.', 'measured_at': '2026-12-06T01:46:15+09:00', 'device': 'local Ollama backend (device not asserted)', 'sdk_version': 'Ollama 0.40.18', 'model': 'qwen2.5:7b', 'input': 'iteration=2;prompt_chars=21;stream=true', 'ttft_ms': 27.4314999114722, 'total_ms': 834.9984999513254, 'eval_count': 45, 'prompt_eval_count': 43}
+{'notice': 'This is a local PC (CPU/GPU) measurement, not NPU performance.', 'measured_at': '2026-12-06T01:46:15+09:00', 'device': 'local Ollama backend (device not asserted)', 'sdk_version': 'Ollama 0.40.18', 'model': 'qwen2.5:7b', 'input': 'iteration=3;prompt_chars=21;stream=true', 'ttft_ms': 49.12270000204444, 'total_ms': 1063.0401000380516, 'eval_count': 56, 'prompt_eval_count': 43}
+Wrote C:\Users\<USER>\work\npu-serving-run\staging\experiments\local_llm_probe.csv and C:\Users\<USER>\work\npu-serving-run\staging\experiments\local_llm_probe.md
+EXIT_CODE=0
+

@@ -1,0 +1,173 @@
+2026-12-05T16:31:40.195674639Z  INFO furiosa_generator::entrypoint: Using FXB: /<HOME>/<WORKDIR>/hf/hub/models--furiosa-ai--Qwen3-4B-FP8/snapshots/bc56de21288cf68580173e874ecd5849f4927fd6/qwen3-4b-fp8-fc43f6a779-c03e584974-2609100217.fxb
+2026-12-05T16:31:40.206486203Z  INFO furiosa_generator::entrypoint: Device mesh: 1 DP group(s), TP=8, PP=1, devices=npu:4
+2026-12-05T16:31:40.206511874Z  INFO furiosa_generator::next_gen::util: Splitting process-wide KV staging host memory budget: total_bytes=25769803776, scheduler_instances=1, per_scheduler_bytes=25769803776, undistributed_remainder_bytes=0
+2026-12-05T16:31:40.206559954Z  INFO pe_runtime::context::handle: opening TpGroup id=TpGroupId(npu4) topology=RingTopology { kind: Cluster, sqpoll_cpus: None }
+2026-12-05T16:31:40.278453947Z  INFO pe_runtime::context: Memory dump thread for TpGroupId(npu4) started
+2026-12-05T16:31:40.278545488Z  INFO furiosa_generator::entrypoint: Loading DP group 1/1: PP=1, devices=[TpGroupId(npu4)]
+2026-12-05T16:31:40.282072372Z  INFO pe_runtime::cpu_buffer::alloc: Support for huge page size of 2 MiB has been detected.
+2026-12-05T16:31:41.477634133Z  INFO furiosa_generator::entrypoint:   PP rank 1/1: device=TpGroupId(npu4), layers=0..36
+2026-12-05T16:31:43.842505521Z  INFO furiosa_generator::entrypoint:   PP rank 0: target_io_reserve=1568 MB (raw_text_peak=555 MB, raw_vision_peak=0 MB)
+2026-12-05T16:31:43.842609612Z  INFO furiosa_generator::entrypoint:   PP rank 0: kv_cache_budget=41463 MB
+2026-12-05T16:31:43.842617172Z  INFO furiosa_generator::entrypoint: DP group 0: kv_cache_per_device=41463 MB
+2026-12-05T16:31:43.868080818Z  WARN furiosa_generator::next_gen::exec_stats: cannot use cache dir - fs access is not permitted
+2026-12-05T16:31:43.868777475Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Configured KV cache blocks, global_num_blocks: 294854, aux_num_blocks: None
+2026-12-05T16:31:43.871296469Z  INFO furiosa_generator::next_gen::exec_stats: Starting execution profiling: 19206 samples
+2026-12-05T16:32:22.411563873Z  INFO furiosa_generator::next_gen::exec_stats: Execution profiling completed: 19206 samples in 38.5s
+2026-12-05T16:32:22.411964577Z  INFO furiosa_generator::structured_output::manager: Initializing structured output manager. Preferred backend: Auto
+2026-12-05T16:32:22.746405349Z  WARN xgrammar: Provided vocab_size 151936 does not match tokenizer vocab size 151669. Using provided vocab_size.
+2026-12-05T16:32:22.948639397Z  INFO furiosa_generator::structured_output::manager: XGrammar backend is initialized.
+2026-12-05T16:32:23.622213826Z  INFO furiosa_generator::structured_output::manager: LLGuidance backend is initialized.
+2026-12-05T16:32:23.622255977Z  INFO furiosa_generator::next_gen::generator: DP entry DpId(0) → PP devices [TpGroupId(npu4)]
+2026-12-05T16:32:23.646053596Z  INFO furiosa_generator::next_gen::scheduler::composer::first_fit: Profile-guided decode batching enabled (search budget: 1 ms)
+2026-12-05T16:32:23.64856003Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Initialize KVCacheManager with config: KVCacheConfig(kv_cache_memory: {TpGroupId(npu4): NpuBuffer { offset: 0x62000000, size: 0xa1f7f2a00, location: TpGroupId(npu4), mem_type: Dram, end: High }}, KVCachePlan(
+2026-12-05T16:32:23.64860102Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Configured KV cache blocks, global_num_blocks: 294854, aux_num_blocks: None
+2026-12-05T16:32:23.648620011Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Configured host KV cache blocks, global_host_blocks: 0, aux_host_blocks: 0, global_staging_blocks: 0, aux_staging_blocks: 0, host_memory_ratio: 0, host_memory_bytes: None, configured_staging_memory_bytes: No
+2026-12-05T16:32:23.659126592Z  INFO furiosa_generator::next_gen::generator: Eager scheduler has started with: SchedulerConfig { scheduler_kind: None, npu_queue_limit: 1, max_processing_samples: 65536, profile_guided_decode_batching: true, batch_scheduling_budget_ms: 1, prefix_cache_config: PrefixCa
+2026-12-05T16:32:23.659132662Z  INFO furiosa_generator::next_gen::generator: max_model_len=40960, num_kv_blocks=294853, max_executable_len=40960 → effective_max_len=40960
+2026-12-05T16:32:23.693531993Z  INFO furiosa_generator::safetensors: Total size of parameters loaded: 4.1 GiB in 42.215893 s
+INFO:     Started server process [4354]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://<IP>:8000 (Press CTRL+C to quit)
+INFO:     <IP>:40090 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     <IP>:40210 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     <IP>:34860 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:34870 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34882 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34884 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34894 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34904 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34914 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34924 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34930 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34932 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34944 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34946 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34958 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34962 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34976 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34984 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:34990 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35002 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35012 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35016 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35018 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35022 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35032 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35034 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35046 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35062 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35066 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35068 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35082 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35094 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35102 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35104 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35114 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35118 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35126 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35142 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35148 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35158 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35172 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35180 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35192 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35196 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35212 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35224 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35240 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35250 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35266 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35282 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35298 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35304 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35306 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35320 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35336 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35350 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35352 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35376 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35368 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35390 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35394 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35410 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35416 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35432 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35446 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35460 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:35472 - "POST /v1/v1/chat/completions HTTP/1.1" 404 Not Found
+INFO:     <IP>:50876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-05T16:33:13.661018426Z  INFO furiosa_generator::metrics: [Engine 0] Avg prompt throughput: 3.7 tokens/s, Avg generation throughput: 13.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, RNGD KV cache usage: 0.1%, Prefix cache hit rate: 8.3%, Wire pipeline hit rate: 0.0%
+INFO:     <IP>:50884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50890 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50898 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50908 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50936 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:50938 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-05T16:33:23.660089393Z  INFO furiosa_generator::metrics: [Engine 0] Avg prompt throughput: 18.7 tokens/s, Avg generation throughput: 139.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, RNGD KV cache usage: 0.1%, Prefix cache hit rate: 84.4%, Wire pipeline hit rate: 0.0%
+INFO:     <IP>:39786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39838 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39844 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39860 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39920 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39930 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:39946 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-05T16:33:33.660853364Z  INFO furiosa_generator::metrics: [Engine 0] Avg prompt throughput: 27.2 tokens/s, Avg generation throughput: 201.5 tokens/s, Running: 2 reqs, Waiting: 0 reqs, RNGD KV cache usage: 0.2%, Prefix cache hit rate: 92.9%, Wire pipeline hit rate: 0.0%
+INFO:     <IP>:45946 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:45956 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:45964 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:45974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:45982 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:45984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:45988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46000 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46024 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46050 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46034 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46060 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46090 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46136 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46160 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46168 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     <IP>:46186 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+2026-12-05T16:33:43.660270209Z  INFO furiosa_generator::metrics: [Engine 0] Avg prompt throughput: 61.2 tokens/s, Avg generation throughput: 475.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, RNGD KV cache usage: 0.3%, Prefix cache hit rate: 96.8%, Wire pipeline hit rate: 0.0%
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-05T16:36:41.99180054Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Resetting prefix cache with 826 NPU global blocks, 0 host global blocks, and 0 aux blocks.
+2026-12-05T16:36:41.992189701Z  INFO furiosa_generator::next_gen::generator: Scheduler exits normally
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4354]
+[npu_run] exit=0

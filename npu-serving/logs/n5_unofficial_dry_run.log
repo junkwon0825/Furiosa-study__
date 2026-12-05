@@ -1,0 +1,37 @@
+# N5 비공식(공식 지원 목록 밖) 소형 모델 fxb build --dry-run 시도 (재현 실행 2026-12-06)
+
+## google/gemma-3-270m-it
+2026-12-05T16:33:50.710035923Z  INFO furiosa_generator::huggingface: Downloading google/gemma-3-270m-it from Hugging Face Hub ...
+2026-12-05T16:33:51.166771591Z  WARN furiosa_llm_common::huggingface::hub: HuggingFace snapshot download attempt 1/6 failed: request error: HTTP status client error (401 Unauthorized) for url (https://huggingface.co/google/gemma-3-270m-it/resolve/main/config.j
+2026-12-05T16:33:56.585413477Z  WARN furiosa_llm_common::huggingface::hub: HuggingFace snapshot download attempt 2/6 failed: request error: HTTP status client error (401 Unauthorized) for url (https://huggingface.co/google/gemma-3-270m-it/resolve/main/config.j
+2026-12-05T16:34:07.047449102Z  WARN furiosa_llm_common::huggingface::hub: HuggingFace snapshot download attempt 3/6 failed: request error: HTTP status client error (401 Unauthorized) for url (https://huggingface.co/google/gemma-3-270m-it/resolve/main/config.j
+2026-12-05T16:34:27.555650815Z  WARN furiosa_llm_common::huggingface::hub: HuggingFace snapshot download attempt 4/6 failed: request error: HTTP status client error (401 Unauthorized) for url (https://huggingface.co/google/gemma-3-270m-it/resolve/main/config.j
+2026-12-05T16:35:08.061873466Z  WARN furiosa_llm_common::huggingface::hub: HuggingFace snapshot download attempt 5/6 failed: request error: HTTP status client error (401 Unauthorized) for url (https://huggingface.co/google/gemma-3-270m-it/resolve/main/config.j
+2026-12-05T16:36:28.565705737Z ERROR furiosa_llm_common::huggingface::hub: HuggingFace snapshot download failed after 6 attempts: request error: HTTP status client error (401 Unauthorized) for url (https://huggingface.co/google/gemma-3-270m-it/resolve/main/con
+error: request error: HTTP status client error (401 Unauthorized) for url (https://huggingface.co/google/gemma-3-270m-it/resolve/main/config.json)
+[npu_run] exit=0
+
+## HuggingFaceTB/SmolLM2-135M-Instruct
+    - head_dim             64
+    - num_hidden_layers    30
+    - max_position_embeddings 8192
+
+  ── Parallelism ──────────────────────────────────────────────────────────
+    - tensor_parallel_size 8
+    - pipeline_parallel_size 1
+
+  ── Buckets (74 total, 96 kernels) ───────────────────────────────────────
+    - kv_cache_blocks      8192
+    - max_cache            0
+    - mtp                  not included
+    - sampler              included
+    - tokenwise            [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+    - sampler              [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+    - prefill (4):
+    - decode (30):
+    - append (18):
+  ──────────────────────────────────────────────────────────────────────────
+
+2026-12-05T16:36:30.173275476Z  INFO furiosa_generator::fxb::build::pipeline: Generating 96 TCL kernels ...
+error: TypeError: Type mismatch for key "rope_scaling": expected dict, got NoneType
+[npu_run] exit=0

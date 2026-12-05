@@ -1,0 +1,55 @@
+start_epoch=1796488240 now=1796488369
+
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:02,  4.49it/s]
+Fetching 13 files:  38%|███▊      | 5/13 [00:00<00:01,  7.71it/s]
+Fetching 13 files:  54%|█████▍    | 7/13 [00:00<00:00,  9.00it/s]
+Fetching 
+2026-12-05T16:31:40.195674639Z  INFO furiosa_generator::entrypoint: Using FXB: /<HOME>/<WORKDIR>/hf/hub/models--furiosa-ai--Qwen3-4B-FP8/snapshots/bc56de21288cf68580173e874ecd5849f4927fd6/qwen3-4b-fp8-fc43f6a779-c03e584974-26091
+2026-12-05T16:31:40.206486203Z  INFO furiosa_generator::entrypoint: Device mesh: 1 DP group(s), TP=8, PP=1, devices=npu:4
+2026-12-05T16:31:40.206511874Z  INFO furiosa_generator::next_gen::util: Splitting process-wide KV staging host memory budget: total_bytes=25769803776, scheduler_instances=1, per_scheduler_bytes=25769803776, undistributed_remainder
+2026-12-05T16:31:40.206559954Z  INFO pe_runtime::context::handle: opening TpGroup id=TpGroupId(npu4) topology=RingTopology { kind: Cluster, sqpoll_cpus: None }
+2026-12-05T16:31:40.278453947Z  INFO pe_runtime::context: Memory dump thread for TpGroupId(npu4) started
+2026-12-05T16:31:40.278545488Z  INFO furiosa_generator::entrypoint: Loading DP group 1/1: PP=1, devices=[TpGroupId(npu4)]
+2026-12-05T16:31:40.282072372Z  INFO pe_runtime::cpu_buffer::alloc: Support for huge page size of 2 MiB has been detected.
+2026-12-05T16:31:41.477634133Z  INFO furiosa_generator::entrypoint:   PP rank 1/1: device=TpGroupId(npu4), layers=0..36
+2026-12-05T16:31:43.842505521Z  INFO furiosa_generator::entrypoint:   PP rank 0: target_io_reserve=1568 MB (raw_text_peak=555 MB, raw_vision_peak=0 MB)
+2026-12-05T16:31:43.842609612Z  INFO furiosa_generator::entrypoint:   PP rank 0: kv_cache_budget=41463 MB
+2026-12-05T16:31:43.842617172Z  INFO furiosa_generator::entrypoint: DP group 0: kv_cache_per_device=41463 MB
+2026-12-05T16:31:43.868080818Z  WARN furiosa_generator::next_gen::exec_stats: cannot use cache dir - fs access is not permitted
+2026-12-05T16:31:43.868777475Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Configured KV cache blocks, global_num_blocks: 294854, aux_num_blocks: None
+2026-12-05T16:31:43.871296469Z  INFO furiosa_generator::next_gen::exec_stats: Starting execution profiling: 19206 samples
+2026-12-05T16:32:22.411563873Z  INFO furiosa_generator::next_gen::exec_stats: Execution profiling completed: 19206 samples in 38.5s
+2026-12-05T16:32:22.411964577Z  INFO furiosa_generator::structured_output::manager: Initializing structured output manager. Preferred backend: Auto
+2026-12-05T16:32:22.746405349Z  WARN xgrammar: Provided vocab_size 151936 does not match tokenizer vocab size 151669. Using provided vocab_size.
+2026-12-05T16:32:22.948639397Z  INFO furiosa_generator::structured_output::manager: XGrammar backend is initialized.
+2026-12-05T16:32:23.622213826Z  INFO furiosa_generator::structured_output::manager: LLGuidance backend is initialized.
+2026-12-05T16:32:23.622255977Z  INFO furiosa_generator::next_gen::generator: DP entry DpId(0) → PP devices [TpGroupId(npu4)]
+2026-12-05T16:32:23.646053596Z  INFO furiosa_generator::next_gen::scheduler::composer::first_fit: Profile-guided decode batching enabled (search budget: 1 ms)
+2026-12-05T16:32:23.64856003Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Initialize KVCacheManager with config: KVCacheConfig(kv_cache_memory: {TpGroupId(npu4): NpuBuffer { offset: 0x62000000, size: 0xa1f7f2a00,
+2026-12-05T16:32:23.64860102Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Configured KV cache blocks, global_num_blocks: 294854, aux_num_blocks: None
+2026-12-05T16:32:23.648620011Z  INFO furiosa_generator::next_gen::scheduler::memory_manager: Configured host KV cache blocks, global_host_blocks: 0, aux_host_blocks: 0, global_staging_blocks: 0, aux_staging_blocks: 0, host_memory_
+2026-12-05T16:32:23.659126592Z  INFO furiosa_generator::next_gen::generator: Eager scheduler has started with: SchedulerConfig { scheduler_kind: None, npu_queue_limit: 1, max_processing_samples: 65536, profile_guided_decode_batchi
+2026-12-05T16:32:23.659132662Z  INFO furiosa_generator::next_gen::generator: max_model_len=40960, num_kv_blocks=294853, max_executable_len=40960 → effective_max_len=40960
+2026-12-05T16:32:23.693531993Z  INFO furiosa_generator::safetensors: Total size of parameters loaded: 4.1 GiB in 42.215893 s
+INFO:     Started server process [4354]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://<IP>:8000 (Press CTRL+C to quit)
+
+log lines: 33
+hf:
+total 28
+drwxr-xr-x 4 root root 4096 Dec  5 16:30 .
+drwxr-xr-x 4 root root 4096 Dec  5 16:30 ..
+-rw-r--r-- 1 root root 9285 Dec  5 16:30 .agent_harnesses.json
+drwxr-xr-x 5 root root 4096 Dec  5 16:30 hub
+drwxr-xr-x 4 root root 4096 Dec  5 16:30 xet
+5.5G	hf
+| RNGD | npu4   | 46.22/47.50 GiB  (97.31%) |    0.00%    |
++------+--------+---------------------------+-------------+
+| RNGD | npu5   |  0.00/47.50 GiB   (0.00%) |      -      |
++------+--------+---------------------------+-------------+
+{"object":"list","data":[{"id":"furiosa-ai/Qwen3-4B-FP8","created":1796488343,"object":"model","owned_by":"furiosa-ai","artifact_id":"qwen3-4b-fp8-fc43f6a779-c03e584974-2609100217.fxb","max_model_len":40960}]}
+[npu_run] exit=0

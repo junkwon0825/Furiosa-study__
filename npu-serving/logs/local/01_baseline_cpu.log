@@ -1,0 +1,5 @@
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+This is a local PC (CPU/GPU) measurement, not NPU performance.
+{"device": "cpu", "mean_ms": 22.582109982613474, "model": "resnet18", "p50_ms": 22.663500043563545, "p95_ms": 24.085595010546967}
+{"device": "cpu", "mean_ms": 0.052820006385445595, "model": "mlp", "p50_ms": 0.0484500196762383, "p95_ms": 0.0733599648810923}
+EXIT_CODE=0

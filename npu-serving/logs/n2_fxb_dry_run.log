@@ -1,0 +1,70 @@
+                         [--max-model-len MAX_MODEL_LEN] [--devices DEVICES]
+                         [--scheduler-kind SCHEDULER_KIND]
+                         [--npu-queue-limit NPU_QUEUE_LIMIT]
+                         [--max-processing-samples MAX_PROCESSING_SAMPLES]
+                         [--profile-guided-decode-batching | --no-profile-guided-decode-batching]
+                         [--batch-scheduling-budget-ms <positive-int>]
+                         [--enable-prefix-caching | --no-enable-prefix-caching]
+--
+  --devices DEVICES     The devices to run the model. It can be a single
+                        device or a comma-separated list of devices. Each
+                        device can be either "npu:X" or "npu:X:Y", where X is
+                        a device index and Y is a NPU core range notation
+                        (e.g. "npu:0" for whole npu 0, "npu:0:0" for core 0 of
+                        NPU 0, and "npu:0:0-3" for fused core 0-3 of npu 0).
+                        If not given, all available unoccupied devices will be
+--- fxb check
+2026-12-05T16:30:22.349000331Z  INFO furiosa_generator::huggingface: Downloading furiosa-ai/Qwen3-4B-FP8 from Hugging Face Hub ...
+2026-12-05T16:30:23.197503312Z  INFO furiosa_generator::fxb::metadata: Using architecture Qwen3ForCausalLM from config.json
+2026-12-05T16:30:23.199049787Z  WARN furiosa_generator::fxb::cache::index: skipping unreadable FXB /<HOME>/.cache/furiosa/llm/fxb/models--furiosa-ai--Qwen3.5-0.8B/snapshots/5d45e908e5fa75657380fc813c9a9303c250a992/qwen3-5-0d8b-5c8d4d6df9cdfc5328cb1d007eaa44233ec9e63d-e7189cf4f3-2611030851.fxb: reading FXB manifest from /<HOME>/.cache/furiosa/llm/fxb/models--furiosa-ai--Qwen3.5-0.8B/snapshots/5d45e908e5fa75657380fc813c9a9303c250a992/qwen3-5-0d8b-5c8d4d6df9cdfc5328cb1d007eaa44233ec9e63d-e7189cf4f3-2611030851.fxb
+Target: furiosa-ai/Qwen3-4B-FP8  (Qwen3ForCausalLM)
+  head_dim=128 hidden_size=2560 intermediate_size=9728 max_position_embeddings=40960 num_attention_heads=32 num_hidden_layers=36 num_key_value_heads=8 quant_method=fp8 rms_norm_eps=1e-6 rope_scaling=null sliding_window=null vocab_size=151936
+
+No compatible cached FXB for 'furiosa-ai/Qwen3-4B-FP8'.
+Run: fxb download <furiosa-fxb-repo-id>
+--- fxb build --dry-run
+        - batch=1    attn=4096     input_ids=128
+        - batch=1    attn=4096     input_ids=256
+        - batch=1    attn=4096     input_ids=384
+        - batch=1    attn=4096     input_ids=512
+        - batch=1    attn=4096     input_ids=640
+        - batch=1    attn=4096     input_ids=768
+        - batch=1    attn=4096     input_ids=1024
+        - batch=1    attn=8192     input_ids=128
+        - batch=1    attn=8192     input_ids=256
+        - batch=1    attn=8192     input_ids=384
+        - batch=1    attn=8192     input_ids=512
+        - batch=1    attn=8192     input_ids=640
+        - batch=1    attn=8192     input_ids=768
+        - batch=1    attn=8192     input_ids=1024
+        - batch=1    attn=16384    input_ids=128
+        - batch=1    attn=16384    input_ids=256
+        - batch=1    attn=16384    input_ids=384
+        - batch=1    attn=16384    input_ids=512
+        - batch=1    attn=16384    input_ids=640
+        - batch=1    attn=16384    input_ids=768
+        - batch=1    attn=16384    input_ids=1024
+        - batch=1    attn=32768    input_ids=128
+        - batch=1    attn=32768    input_ids=256
+        - batch=1    attn=32768    input_ids=384
+        - batch=1    attn=32768    input_ids=512
+        - batch=1    attn=32768    input_ids=640
+        - batch=1    attn=32768    input_ids=768
+        - batch=1    attn=32768    input_ids=1024
+        - batch=1    attn=40960    input_ids=128
+        - batch=1    attn=40960    input_ids=256
+        - batch=1    attn=40960    input_ids=384
+        - batch=1    attn=40960    input_ids=512
+        - batch=1    attn=40960    input_ids=640
+        - batch=1    attn=40960    input_ids=768
+        - batch=1    attn=40960    input_ids=1024
+  ──────────────────────────────────────────────────────────────────────────
+
+2026-12-05T16:30:23.921116999Z  INFO furiosa_generator::fxb::build::pipeline: Generating 169 TCL kernels ...
+2026-12-05T16:30:32.360237326Z  INFO furiosa_generator::fxb::build::pipeline: Generated 169 TCL kernels successfully in 8.44s
+2026-12-05T16:30:32.360305096Z  INFO furiosa_generator::fxb::build::pipeline: Dry run: skipping compilation
+
+real	0m9.221s
+user	0m8.849s
+sys	0m0.147s
+[npu_run] exit=0

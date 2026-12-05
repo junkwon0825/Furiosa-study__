@@ -1,0 +1,6 @@
+This is a local PC (CPU/GPU) test, not NPU performance.
+AST_PARSE_OK=7
+AST_EXIT_CODE=0
+..                                                                       [100%]
+2 passed in 1.99s
+EXIT_CODE=0

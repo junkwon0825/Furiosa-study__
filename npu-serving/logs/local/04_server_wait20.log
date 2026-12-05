@@ -1,0 +1,4 @@
+This is a local PC (CPU/GPU) demonstration, not NPU performance.
+COMMAND=04_simple_server_dynamic_batching.py --host 127.0.0.1 --max-batch 8 --max-wait-ms 20
+STOPPED_OWNED_SERVER_PID=true
+EXIT_CODE=terminated_after_completed_loadtest

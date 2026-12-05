@@ -1,0 +1,6 @@
+## (attempt 2) base-url without /v1 suffix (2026-12-05T16:33:13Z)
+{"concurrency": 1, "failed": 0, "single_response_preview": "<think> Okay, the user wants me to explain edge AI in one short sentence. Let me start by recalling what edge AI is. Fro", "successful": 16, "token_count_method": ["server_usage"]}
+{"concurrency": 2, "failed": 0, "single_response_preview": "<think> Okay, the user wants me to explain edge AI in one short sentence. Let me start by recalling what edge AI is. Fro", "successful": 16, "token_count_method": ["server_usage"]}
+{"concurrency": 4, "failed": 0, "single_response_preview": "<think> Okay, the user wants me to explain edge AI in one short sentence. Let me start by recalling what edge AI is. Fro", "successful": 16, "token_count_method": ["server_usage"]}
+{"concurrency": 8, "failed": 0, "single_response_preview": "<think> Okay, the user wants me to explain edge AI in one short sentence. Let me start by recalling what edge AI is. Fro", "successful": 16, "token_count_method": ["server_usage"]}
+EXIT_CODE=0

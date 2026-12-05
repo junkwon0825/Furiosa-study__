@@ -1,0 +1,121 @@
+This is a local PC (CPU/GPU) validation, not NPU performance.
+COMPILE_EXIT_CODE=0
+HELP=01_pytorch_inference_baseline.py
+usage: 01_pytorch_inference_baseline.py [-h] [--device {cpu,cuda}]
+                                        [--model {all,resnet18,mlp}]
+                                        [--batch-size BATCH_SIZE]
+                                        [--warmup WARMUP]
+                                        [--iterations ITERATIONS]
+                                        [--seed SEED]
+
+AI-assisted (Claude Code orchestration: Codex builder) Measure local CPU/GPU
+inference latency for randomly initialized models. This is a local PC
+measurement, not NPU performance.
+
+options:
+  -h, --help            show this help message and exit
+  --device {cpu,cuda}
+  --model {all,resnet18,mlp}
+  --batch-size BATCH_SIZE
+  --warmup WARMUP
+  --iterations ITERATIONS
+  --seed SEED
+HELP_EXIT_CODE=0
+HELP=02_batching_latency.py
+usage: 02_batching_latency.py [-h] [--device {cpu,cuda}] [--batches BATCHES]
+                              [--warmup WARMUP] [--iterations ITERATIONS]
+                              [--seed SEED] [--out OUT]
+
+AI-assisted (Claude Code orchestration: Codex builder) Sweep ResNet18 batch
+sizes on a local CPU/GPU and write CSV/Markdown results. This is a local PC
+measurement, not NPU performance.
+
+options:
+  -h, --help            show this help message and exit
+  --device {cpu,cuda}
+  --batches BATCHES
+  --warmup WARMUP
+  --iterations ITERATIONS
+  --seed SEED
+  --out OUT             Output path prefix (without .csv/.md)
+HELP_EXIT_CODE=0
+HELP=03_model_export_op_coverage.py
+usage: 03_model_export_op_coverage.py [-h] [--supported-file SUPPORTED_FILE]
+                                      [--onnx] [--seed SEED]
+
+AI-assisted (Claude Code orchestration: Codex builder) Inventory exported
+operators for random ResNet18 and Transformer models. This is a local PC
+analysis, not NPU performance or a claim of NPU support.
+
+options:
+  -h, --help            show this help message and exit
+  --supported-file SUPPORTED_FILE
+  --onnx                Also attempt temporary ONNX export
+  --seed SEED
+HELP_EXIT_CODE=0
+HELP=04_simple_server_dynamic_batching.py
+usage: 04_simple_server_dynamic_batching.py [-h] [--host HOST] [--port PORT]
+                                            [--max-batch MAX_BATCH]
+                                            [--max-wait-ms MAX_WAIT_MS]
+                                            [--device {cpu,cuda}]
+                                            [--seed SEED]
+
+AI-assisted (Claude Code orchestration: Codex builder) Run a localhost FastAPI
+server with queue-based dynamic batching. This is a local PC demonstration,
+not NPU performance.
+
+options:
+  -h, --help            show this help message and exit
+  --host HOST
+  --port PORT
+  --max-batch MAX_BATCH
+  --max-wait-ms MAX_WAIT_MS
+  --device {cpu,cuda}
+  --seed SEED
+HELP_EXIT_CODE=0
+HELP=05_client_loadtest.py
+usage: 05_client_loadtest.py [-h] --url URL [--method METHOD]
+                             [--json-body JSON_BODY]
+                             [--concurrency CONCURRENCY] [--requests REQUESTS]
+                             [--timeout TIMEOUT] [--header K:V] [--stream]
+                             [--label LABEL] [--seed SEED] [--out OUT]
+
+AI-assisted (Claude Code orchestration: Codex builder) Load-test an arbitrary
+HTTP endpoint and write aggregate CSV/Markdown results. This is a local PC
+client measurement, not NPU performance.
+
+options:
+  -h, --help            show this help message and exit
+  --url URL
+  --method METHOD
+  --json-body JSON_BODY
+                        JSON string or path to a JSON file
+  --concurrency CONCURRENCY
+  --requests REQUESTS
+  --timeout TIMEOUT
+  --header K:V
+  --stream              Measure first non-empty SSE/stream line as TTFT
+  --label LABEL
+  --seed SEED           Reserved for reproducible caller inputs
+  --out OUT
+HELP_EXIT_CODE=0
+HELP=06_llm_serving_probe.py
+usage: 06_llm_serving_probe.py [-h] [--base-url BASE_URL] [--model MODEL]
+                               [--prompt PROMPT] [--iterations ITERATIONS]
+                               [--timeout TIMEOUT] [--seed SEED] [--out OUT]
+
+AI-assisted (Claude Code orchestration: Codex builder) Probe a running local
+Ollama instance for TTFT and total response latency. This is a local PC
+measurement, not NPU performance.
+
+options:
+  -h, --help            show this help message and exit
+  --base-url BASE_URL
+  --model MODEL         Model name; defaults to qwen2.5:7b if present,
+                        otherwise first local model
+  --prompt PROMPT
+  --iterations ITERATIONS
+  --timeout TIMEOUT
+  --seed SEED           Reserved; Ollama model options are not changed
+  --out OUT
+HELP_EXIT_CODE=0

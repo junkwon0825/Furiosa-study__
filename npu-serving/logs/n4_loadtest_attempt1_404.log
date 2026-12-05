@@ -1,0 +1,11 @@
+## single request check (2026-12-05T16:33:05Z)
+finish_reason= length
+usage= {'prompt_tokens': 20, 'total_tokens': 116, 'completion_tokens': 96, 'prompt_tokens_details': {'cached_tokens': 0, 'audio_tokens': 0}, 'completion_tokens_details': {'accepted_prediction_tokens': 0, 'audio_tokens': 0, 'reasoning_tokens': 0, 'rejected_prediction_tokens': 0}}
+text_head= <think> Okay, the user is asking for a short sentence explaining what an NPU is. First, I need to recall what NPU stands for. It's a type of processor, right? I think it's used in AI and machine learn
+
+## load test
+{"concurrency": 1, "failed": 16, "single_response_preview": "", "successful": 0, "token_count_method": []}
+{"concurrency": 2, "failed": 16, "single_response_preview": "", "successful": 0, "token_count_method": []}
+{"concurrency": 4, "failed": 16, "single_response_preview": "", "successful": 0, "token_count_method": []}
+{"concurrency": 8, "failed": 16, "single_response_preview": "", "successful": 0, "token_count_method": []}
+EXIT_CODE=1

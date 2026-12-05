@@ -1,0 +1,5 @@
+date,device,sdk,model,concurrency,n_requests,max_tokens,prompt_tokens(or desc),ttft_ms_p50,latency_ms_p50,latency_ms_p95,output_tokens_total,tokens_per_s_total,errors
+2026-12-06,RNGD npu:4 (1 card),furiosa-llm 2026.4.0 (fw 2026.4.0),furiosa-ai/Qwen3-4B-FP8,1,16,128,"fixed prompt, 38 chars",48.111,913.320,947.045,2048,138.928,
+2026-12-06,RNGD npu:4 (1 card),furiosa-llm 2026.4.0 (fw 2026.4.0),furiosa-ai/Qwen3-4B-FP8,2,16,128,"fixed prompt, 38 chars",36.945,1015.842,1045.520,2048,250.297,
+2026-12-06,RNGD npu:4 (1 card),furiosa-llm 2026.4.0 (fw 2026.4.0),furiosa-ai/Qwen3-4B-FP8,4,16,128,"fixed prompt, 38 chars",62.591,1072.798,1106.854,2048,474.423,
+2026-12-06,RNGD npu:4 (1 card),furiosa-llm 2026.4.0 (fw 2026.4.0),furiosa-ai/Qwen3-4B-FP8,8,16,128,"fixed prompt, 38 chars",116.159,1164.405,1194.730,2048,874.618,

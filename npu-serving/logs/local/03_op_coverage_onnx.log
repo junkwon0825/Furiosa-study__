@@ -1,0 +1,63 @@
+This is a local PC (CPU/GPU) analysis, not NPU performance.
+This is a local PC (CPU/GPU) analysis, not NPU performance.
+No support list supplied; reporting inventory only (no support claim).
+
+[resnet18-random] ATen operator inventory
+aten.adaptive_avg_pool2d.default	1
+aten.add_.Tensor	8
+aten.batch_norm.default	20
+aten.conv2d.default	20
+aten.flatten.using_ints	1
+aten.linear.default	1
+aten.max_pool2d.default	1
+aten.relu_.default	17
+
+[resnet18-random] ONNX operator inventory
+Add	8
+Conv	20
+Flatten	1
+Gemm	1
+GlobalAveragePool	1
+Identity	16
+MaxPool	1
+Relu	17
+
+[small-transformer-random] ATen operator inventory
+aten.add.Tensor	2
+aten.contiguous.default	1
+aten.dropout.default	3
+aten.layer_norm.default	2
+aten.linear.default	4
+aten.permute.default	1
+aten.relu.default	1
+aten.scaled_dot_product_attention.default	1
+aten.select.int	3
+aten.squeeze.dim	1
+aten.transpose.int	6
+aten.unflatten.int	1
+aten.unsqueeze.default	1
+aten.view.default	8
+
+[small-transformer-random] ONNX operator inventory
+Add	6
+Cast	2
+Concat	1
+Constant	24
+Div	1
+Gather	3
+Gemm	1
+Identity	3
+LayerNormalization	2
+MatMul	5
+Mod	1
+Mul	2
+Relu	1
+Reshape	11
+Shape	2
+Slice	3
+Softmax	1
+Sqrt	3
+Squeeze	1
+Transpose	8
+Unsqueeze	1
+EXIT_CODE=0
