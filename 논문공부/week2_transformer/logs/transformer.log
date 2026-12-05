@@ -1,0 +1,7 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+logits_shape=(2, 3, 20)
+parameters=44672
+EXIT_CODE=0

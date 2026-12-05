@@ -1,0 +1,16 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+example_1_scaled=[0.849, 1.838, 1.344]
+example_1_softmax=[0.188, 0.505, 0.308]
+example_2_unscaled=[0.982, 0.018, 0.0]
+example_2_scaled=[0.506, 0.307, 0.186]
+example_3_masked_softmax=[[1.0, 0.0, 0.0], [0.29, 0.71, 0.0], [0.18, 0.55, 0.27]]
+example_4_peak_step=4000
+example_4_peak_lr=0.0006988
+pe_shape=(40, 16)
+pe_min=-0.999990 pe_max=1.000000
+pe_first_row=[0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0]
+pe_last_row=[0.964, 0.267, -0.231, 0.973, -0.688, -0.726, 0.944, 0.331, 0.38, 0.925, 0.123, 0.992, 0.039, 0.999, 0.012, 1.0]
+EXIT_CODE=0

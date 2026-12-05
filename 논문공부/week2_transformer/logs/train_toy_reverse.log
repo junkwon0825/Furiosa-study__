@@ -1,0 +1,23 @@
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+task=reverse steps=4000 val_size=256 batch_size=64 eval_every=500
+d_model=128 layers=2 heads=4 d_ff=512 dropout=0.1 warmup=800 label_smoothing=0.0 share_embeddings=False
+data=online_random_per_step heldout_unique=256 train_heldout_overlap=0
+step=0500 train_loss=1.3613 tf_token_acc=0.9635 tf_sequence_acc=0.6680 greedy_token_acc=0.8904 greedy_sequence_acc=0.6680 lr=0.0019531
+step=1000 train_loss=0.2619 tf_token_acc=0.9918 tf_sequence_acc=0.9141 greedy_token_acc=0.9799 greedy_sequence_acc=0.9141 lr=0.0027951
+step=1500 train_loss=0.1129 tf_token_acc=0.9950 tf_sequence_acc=0.9453 greedy_token_acc=0.9925 greedy_sequence_acc=0.9453 lr=0.0022822
+step=2000 train_loss=0.0697 tf_token_acc=1.0000 tf_sequence_acc=1.0000 greedy_token_acc=1.0000 greedy_sequence_acc=1.0000 lr=0.0019764
+step=2500 train_loss=0.0509 tf_token_acc=0.9993 tf_sequence_acc=0.9922 greedy_token_acc=0.9993 greedy_sequence_acc=0.9922 lr=0.0017678
+step=3000 train_loss=0.0387 tf_token_acc=1.0000 tf_sequence_acc=1.0000 greedy_token_acc=1.0000 greedy_sequence_acc=1.0000 lr=0.0016137
+step=3500 train_loss=0.0310 tf_token_acc=0.9996 tf_sequence_acc=0.9961 greedy_token_acc=0.9996 greedy_sequence_acc=0.9961 lr=0.0014940
+step=4000 train_loss=0.0252 tf_token_acc=1.0000 tf_sequence_acc=1.0000 greedy_token_acc=1.0000 greedy_sequence_acc=1.0000 lr=0.0013975
+greedy_token_acc=1.0000 greedy_sequence_acc=1.0000
+sample_1_src=[6, 5, 10, 13, 18, 4, 15, 5, 7, 17]
+sample_1_target=[17, 7, 5, 15, 4, 18, 13, 10, 5, 6, 2]
+sample_1_prediction=[17, 7, 5, 15, 4, 18, 13, 10, 5, 6, 2, 0, 0]
+sample_2_src=[3, 8, 3, 9, 19, 6, 13, 13, 9, 16]
+sample_2_target=[16, 9, 13, 13, 6, 19, 9, 3, 8, 3, 2]
+sample_2_prediction=[16, 9, 13, 13, 6, 19, 9, 3, 8, 3, 2, 0, 0]
+EXIT_CODE=0
