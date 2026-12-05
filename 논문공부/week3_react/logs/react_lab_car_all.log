@@ -1,0 +1,52 @@
+루프 구조를 보이는 스크립트형 mock이며 LLM 추론 성능이 아님
+python=3.12.15
+torch=2.6.0+cu124
+gpu=NVIDIA GeForce RTX 3060
+seed=42
+today=2026-11-25
+
+[car/standard]
+Observation: 딸깍 소리는 배터리나 시동 계통 문제일 수 있으므로 점검이 필요하다.
+StopReason: FINISHED
+Answer: 딸깍 소리는 배터리나 시동 계통 문제일 수 있으므로 점검이 필요하다.
+Trace: <WEEK_DIR>\logs\trace_car_standard.txt
+
+[car/cot]
+Thought: 가정 - 딸깍 소리와 낮은 전압은 시동 전류 부족 가능성을 높인다.
+Observation: 실제 측정 전에는 확정 진단이 아니다.
+Observation: 배터리 전압과 단자를 먼저 점검한다.
+StopReason: FINISHED
+Answer: 배터리 전압과 단자를 먼저 점검한다.
+Trace: <WEEK_DIR>\logs\trace_car_cot.txt
+
+[car/react]
+Thought: step 1에서 다음 근거를 확인한다.
+Action: check_vehicle[battery_voltage]
+Observation: 11.9V
+Thought: step 2에서 다음 근거를 확인한다.
+Action: check_vehicle[battery_terminal]
+Observation: 흰 부식
+Thought: step 3에서 다음 근거를 확인한다.
+Action: Finish[배터리 방전 및 단자 부식. 단자 청소 후 점프 시동]
+Observation: 배터리 방전 및 단자 부식. 단자 청소 후 점프 시동
+StopReason: FINISHED
+Answer: 배터리 방전 및 단자 부식. 단자 청소 후 점프 시동
+Trace: <WEEK_DIR>\logs\trace_car_react.txt
+
+[car/reflexion]
+Thought: Trial 1 Actor, Memory=[]
+Observation: Actor answer=배터리 방전
+Observation: Evaluator=충전 후에도 딸깍 소리가 나므로 진단 실패; success=False
+Reflection: 충전 후 전압과 전조등을 보고 정상이면 스타터를 점검한다.
+Thought: Trial 2 Actor, Memory=['충전 후 전압과 전조등을 보고 정상이면 스타터를 점검한다.']
+Action: check_vehicle[after_charge_voltage]
+Observation: 12.6V
+Action: check_vehicle[headlights_after_charge]
+Observation: 정상
+Observation: Actor answer=충전 후 전압과 전조등이 정상이므로 스타터 모터 점검
+Observation: Evaluator=시나리오의 후속 측정값을 반영함; success=True
+Reflection: 추가 반성 없음
+StopReason: SUCCESS
+Answer: 충전 후 전압과 전조등이 정상이므로 스타터 모터 점검
+Trace: <WEEK_DIR>\logs\trace_car_reflexion.txt
+EXIT_CODE=0

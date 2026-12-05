@@ -1,0 +1,9 @@
+Thought: step 1에서 다음 근거를 확인한다.
+Action: check_vehicle[battery_voltage]
+Observation: 11.9V
+Thought: step 2에서 다음 근거를 확인한다.
+Action: check_vehicle[battery_terminal]
+Observation: 흰 부식
+Thought: step 3에서 다음 근거를 확인한다.
+Action: Finish[배터리 방전 및 단자 부식. 단자 청소 후 점프 시동]
+Observation: 배터리 방전 및 단자 부식. 단자 청소 후 점프 시동
